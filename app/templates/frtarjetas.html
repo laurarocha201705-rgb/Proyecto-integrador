@@ -1,0 +1,47 @@
+{% block contenido %}
+<section class="quienes py-5" id="quienes">
+  <div class="container">
+    <!-- Cards -->
+    <div class="card-group">
+      <!-- Card 1 -->
+      <div class="card text-center p-3">
+        <div class="card-body">
+          <div class="display-4 mb-3">
+            <img src="{{ url_for('static', filename='images/confianza.png') }}" alt="Confianza" style="max-height: 110px;">
+          </div>
+          <h5 class="card-title" id="card1Title">Apoyo y Solidaridad</h5>
+          <p class="card-text" id="card1Text">
+            Conectamos a las víctimas con las entidades encargadas de velar por sus derechos, promoviendo justicia y reparación.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card text-center p-3">
+        <div class="card-body">
+          <div class="display-4 mb-3">
+            <img src="{{ url_for('static', filename='images/seguridad-informatica.png') }}" alt="Confianza" style="max-height: 110px;">
+          </div>
+          <h5 class="card-title" id="card2Title">Seguridad y Confianza</h5>
+          <p class="card-text" id="card2Text">
+            Tus datos están protegidos con los más altos estándares de seguridad y privacidad.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card text-center p-3">
+        <div class="card-body">
+          <div class="display-4 mb-3">
+            <img src="{{ url_for('static', filename='images/salve-el-planeta.png') }}" alt="Confianza" style="max-height: 110px;">
+          </div>
+          <h5 class="card-title" id="card3Title">Impacto Social</h5>
+          <p class="card-text" id="card3Text">
+            Contribuimos activamente a la construcción de una sociedad más justa, equitativa y empática.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

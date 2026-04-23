@@ -1,0 +1,83 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style_principal.css') }}">
+
+{% block contenido %}
+<section class="nosotros py-5" id="nosotros">
+  <div class="container">
+
+    <!-- Título -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Más sobre nosotros</h2>
+      <p class="text-muted">
+        Conoce cómo nuestra plataforma ayuda a transformar vidas
+      </p>
+    </div>
+
+    <div class="row align-items-center g-5">
+
+      <!-- TEXTO -->
+      <div class="col-md-6">
+        <h3 class="fw-semibold mb-3">Una herramienta para la justicia</h3>
+        <p class="text-secondary">
+          Hemos desarrollado un formulario interactivo que permite a las víctimas de restitución de tierras 
+          e injusticias sociales registrar sus casos de forma segura, organizada y accesible.
+        </p>
+
+        <p class="text-secondary">
+          La plataforma garantiza una experiencia sencilla, con validación de datos y almacenamiento seguro, 
+          facilitando que la información llegue correctamente a las entidades encargadas.
+        </p>
+
+      </div>
+
+      <!-- TARJETAS INTERACTIVAS -->
+      <div class="col-md-6">
+        <div class="row g-3">
+
+          <div class="col-6">
+            <div class="card text-center p-3 h-100 shadow-sm card-hover">
+              <div class="fs-1">
+                <img src="{{ url_for('static', filename='images/registro-en-linea.png') }}" alt="Confianza" style="max-height: 70px;">
+            </div>
+              <h5>Formulario Inteligente</h5>
+              <p class="small">Ingreso fácil y guiado de información</p>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="card text-center p-3 h-100 shadow-sm card-hover">
+              <div class="fs-1">
+                <img src="{{ url_for('static', filename='images/informacion-personal.png') }}" alt="Confianza" style="max-height: 70px;">
+              </div>
+              <h5>Datos Seguros</h5>
+              <p class="small">Protección y privacidad garantizada</p>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="card text-center p-3 h-100 shadow-sm card-hover">
+              <div class="fs-1">
+                <img src="{{ url_for('static', filename='images/validacion-de-datos.png') }}" alt="Confianza" style="max-height: 70px;">
+              </div>
+              <h5>Validación</h5>
+              <p class="small">Información correcta y confiable</p>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="card text-center p-3 h-100 shadow-sm card-hover">
+              <div class="fs-1">
+                <img src="{{ url_for('static', filename='images/gestion-de-proyectos.png') }}" alt="Confianza" style="max-height: 70px;">
+              </div>
+              <h5>Gestión de Casos</h5>
+              <p class="small">Organización eficiente de datos</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+{% endblock %}

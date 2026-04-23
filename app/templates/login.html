@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<!-- AUTORA: LAURA ROCHA | 2025-09-01 | PAGINA LOGIN -->
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Repara el Pasado</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&display=swap" rel="stylesheet">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script>
+        const SwalConfig = Swal.mixin({
+            customClass: {
+                confirmButton: 'btn btn-primary',
+            },
+            buttonsStyling: false
+        });
+    </script>
+</head>
+
+<body>
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg p-4">
+
+                <!-- LOGO -->
+                <div class="text-center mb-3">
+                    <img src="{{ url_for('static', filename='images/Reparar.png') }}" width="100">
+                    <h3 class="mt-2">REPARA EL PASADO</h3>
+                </div>
+
+                <div class="tab-content">
+                    <!-- LOGIN -->
+                    <div class="tab-pane fade show active" id="login">
+                        
+                        <form action="/login" method="POST">
+
+                            {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% if messages %}
+                            {% for category, message in messages %}
+                            <script>
+                            SwalConfig.fire({
+                                icon: "{{ category }}",
+                                title: "{{ 'Error' if category == 'error' else 'Info' }}",
+                                text: "{{ message }}"
+                            });
+                            </script>
+                            {% endfor %}
+                            {% endif %}
+                            {% endwith %}
+
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" name="vEmailIni" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Contraseña</label>
+                                <div class="input-group">
+                                    <input type="password" id="vContraIni" name="vContraIni" class="form-control" required>
+                                    <button class="btn btn-outline-secondary" type="button" onclick="togglePass('vContraIni')">👁️</button>
+                                </div>
+                            </div>
+
+                            <div class="text-center mt-3">
+                                <span>¿No tienes cuenta? </span>
+                                <a href="#" id="linkRegistro">Regístrate</a>
+                            </div>
+
+                            <div class="text-center mt-3">
+                                <button class="btn btn-primary w-100">Iniciar sesión</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- ================= REGISTRO ================= -->
+                    <div id="registro" style="display: none;">
+
+                        <form action="/registro" method="POST" id="formRegistro">
+
+                            <div class="mb-3">
+                                <label for="vNombres01" class="label-campo">Primer nombre*</label>
+                                <input class="form-control" type="text" id="vNombres01" name="vNombres01" placeholder="Digite su primer nombre" required>
+                             </div>
+                            <div class="mb-3">
+                                <label for="vNombres02" class="label-campo">Segundo nombre (Opcional)</label>
+                                <input class="form-control" type="text" id="vNombres02" name="vNombres02" placeholder="Digite su segundo nombre" disabled>
+                             </div>
+                            <div class="mb-3">
+                                <label for="vApellidos01" class="label-campo">Primer apellido*</label>
+                                <input class="form-control" type="text" id="vApellidos01" name="vApellidos01" placeholder="Digite su primer apellido" required>
+                             </div>
+                            <div class="mb-3">
+                                <label for="vApellidos02" class="label-campo">Segundo apellido (Opcional)</label>
+                                <input class="form-control" type="text" id="vApellidos02" name="vApellidos02" placeholder="Digite su segundo apellido" disabled>
+                             </div>
+                            <div class="mb-3">
+                                <label for="vTipoDocument" class="label-campo">Tipo de documento</label>
+                                <select id="vTipoDocument" class="selectores form-control" name="vTipoDocument" required>
+                                    <option value="">Seleccione un tipo de documento</option>
+                                    {% for vTipo in vTipoDoc %}
+                                        <option value="{{ vTipo[0] }}">{{ vTipo[1] }}</option>
+                                    {% endfor %}
+                                </select>
+                             </div>
+                            <div class="mb-3">
+                                <label for="vNumIdentifi" class="label-campo">Número de identificación</label>
+                                <input class="form-control" type="number" id="vNumIdentifi" name="vNumIdentifi" placeholder="Digite su número de identificación" required>
+                             </div>
+                            <div class="mb-3">
+                                <label for="vGenero" class="label-campo">Género</label>
+                                <select id="vGenero" class="selectores form-control" name="vGenero" required>
+                                    <option value="">Seleccione un tipo de género</option>
+                                    {% for vTipoGenero in vGenero %}
+                                        <option value="{{ vTipoGenero[0] }}">{{ vTipoGenero[1] }}</option>
+                                    {% endfor %}
+                                </select>
+                             </div>
+                            <div class="mb-3">
+                                <label for="vTipoRH" class="label-campo">Tipo de RH</label>
+                                <select class="selectores form-control" id="vTipoRH" name="vTipoRH">
+                                    <option value="">Seleccione un tipo de RH</option>
+                                    {% for vTiposRH in vTipoRH %}
+                                        <option value="{{ vTiposRH[0] }}">{{ vTiposRH[1] }}</option>
+                                    {% endfor %}
+                                </select>
+                             </div>
+                            <div class="mb-3">
+                                <label for="vFecNaci" class="label-campo">Fecha de nacimiento</label>
+                                <input class="form-control" type="date" id="vFecNaci" name="vFecNaci" required>
+                             </div>
+                            <div class="mb-3">
+                                <label for="vNumero" class="label-campo">Número celular</label>
+                                <input class="form-control" type="tel" id="vNumero" name="vNumero" placeholder="Digite su número de celular" maxlength="10"
+                                    required oninput="this.value=this.value.replace(/[^0-9]/g,'');">
+                             </div>
+                            <div class="mb-3">
+                                <label for="vDireccion" class="label-campo">Dirección</label>
+                                <input class="form-control" type="text" id="vDireccion" name="vDireccion" placeholder="Digite su dirección" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="vEmailNuevo" class="label-campo">Email</label>
+                                <input class="form-control" type="email" id="vEmailNuevo" name="vEmailNuevo" placeholder="Digite su correo" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="vEmailNuevoConf" class="label-campo">Confirmación de Email</label>
+                                <input class="form-control" type="email" id="vEmailNuevoConf" name="vEmailNuevoConf" placeholder="Digite nuevamente su correo" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="vContraNueva" class="label-campo">
+                                    Contraseña
+                                    <span onclick="f_TogglePass('vContraNueva', this)" style="cursor:pointer; margin-left:5px;">👁️</span>
+                                </label>
+                                
+                                <input class="form-control" type="password" id="vContraNueva" name="vContraNueva" placeholder="Digite su contraseña" required>
+                            </div>
+
+                            <div class="autorizacion-datos">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="vAutorizacion" name="vAutorizacion" required>
+                                    <span class="checkmark"></span>
+                                    <span class="texto-autorizacion" id="vAbrirModal">
+                                        Autorizo el tratamiento de mis datos personales conforme a la política de privacidad.
+                                    </span>
+                                </label>
+                            </div>
+
+                            <button class="btn btn-success w-100">Crear cuenta</button>
+
+                            <div class="text-center mt-3">
+                            <span>¿Ya tienes cuenta? </span>
+                            <a href="#" id="linkLogin">Inicia sesión</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modalPrivacidad" class="modal">
+        <div class="modal-contenido">
+
+            <span class="cerrar" id="vCerrarModal">&times;</span>
+            <h2>Política de Tratamiento de Datos Personales</h2>
+
+            <p>
+                En cumplimiento de la <strong>Ley 1581 de 2012</strong>
+                y el <strong>Decreto 1377 de 2013</strong>,
+                informamos que los datos personales recopilados serán tratados conforme
+                a las siguientes finalidades:
+            </p>
+
+            <ul>
+                <li>Garantizar los derechos de los titulares.</li>
+                <li>Realizar procesos administrativos y de contacto.</li>
+                <li>Proteger la información con legalidad y confidencialidad.</li>
+            </ul>
+
+            <p>
+                Al marcar la casilla de autorización,
+                usted manifiesta que ha leído y acepta esta política.
+            </p>
+
+        </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+
+        // Mostrar/Ocultar contraseña
+        function f_TogglePass(idCampo, icono) {
+            let campo = document.getElementById(idCampo);
+            campo.type = campo.type === "password" ? "text" : "password";
+            icono.textContent = campo.type === "text" ? "🙈" : "👁️";
+        }
+
+        // Control de campos dinámicos
+        document.addEventListener("DOMContentLoaded", function () {
+            
+            const vNombre1 = document.getElementById("vNombres01");
+            const vNombre2 = document.getElementById("vNombres02");
+            const vApellido1 = document.getElementById("vApellidos01");
+            const vApellido2 = document.getElementById("vApellidos02");
+
+            const login = document.getElementById("login");
+            const registro = document.getElementById("registro");
+
+            const linkRegistro = document.getElementById("linkRegistro");
+            const linkLogin = document.getElementById("linkLogin");
+
+            linkRegistro.addEventListener("click", function(e){
+                e.preventDefault();
+                login.style.display = "none";
+                registro.style.display = "block";
+            });
+
+            linkLogin.addEventListener("click", function(e){
+                e.preventDefault();
+                registro.style.display = "none";
+                login.style.display = "block";
+            });
+
+            function f_ActualizarCampos() {
+                vNombre2.disabled = vNombre1.value.trim() === "";
+                vApellido2.disabled = vApellido1.value.trim() === "";
+            }
+
+            f_ActualizarCampos();
+            vNombre1.addEventListener("input", f_ActualizarCampos);
+            vApellido1.addEventListener("input", f_ActualizarCampos);
+
+            // Modal de política
+            const modal = document.getElementById("modalPrivacidad");
+            const abrir = document.getElementById("vAbrirModal");
+            const cerrar = document.getElementById("vCerrarModal");
+
+            if (abrir && modal && cerrar) {
+                abrir.addEventListener("click", () => modal.style.display = "flex");
+                cerrar.addEventListener("click", () => modal.style.display = "none");
+                window.addEventListener("click", (e) => {
+                    if (e.target === modal) modal.style.display = "none";
+                });
+            }
+        });
+
+        // Registro con SweetAlert2
+        document.getElementById("formRegistro").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const response = await fetch("/registro", {
+                method: "POST",
+                body: formData
+            });
+            const data = await response.json();
+
+            if (data.estado === "error") {
+                SwalConfig.fire({
+                    icon: "error",
+                    title: "Error en el registro",
+                    text: data.mensaje,
+                    confirmButtonText: "Entendido"
+                });
+            } else {
+                SwalConfig.fire({
+                    icon: "success",
+                    title: "Registro exitoso",
+                    text: data.mensaje,
+                    confirmButtonText: "Iniciar sesión"
+                }).then(() => {
+                    document.getElementById("chk").checked = false;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
